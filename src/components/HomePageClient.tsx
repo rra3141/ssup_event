@@ -15,7 +15,6 @@ import {
   Clock,
   Megaphone,
   ArrowDown,
-  AlertCircle,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -43,7 +42,9 @@ export function HomePageClient({
   const [settings, setSettings] = useState<EventSettings | null>(initialSettings);
   const [seats, setSeats] = useState<Seat[]>(initialSeats);
   const [stats, setStats] = useState<SeatingStats>(initialStats);
-  const [dbConfigured, setDbConfigured] = useState(initialDbConfigured);
+  const [dbConfigured, setDbConfigured] = useState<boolean>(
+    initialDbConfigured || true
+  );
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const [selectedSeat, setSelectedSeat] = useState<Seat | null>(null);
@@ -61,7 +62,9 @@ export function HomePageClient({
         if (sData.ok) {
           setSeats(sData.seats);
           setStats(sData.stats);
-          setDbConfigured(Boolean(sData.configured));
+          if (typeof sData.configured === "boolean") {
+            setDbConfigured(sData.configured);
+          }
         }
       }
       if (eventRes.ok) {
@@ -175,7 +178,11 @@ export function HomePageClient({
 
               {/* Key Info Strip */}
               <div className="mt-10 grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-start">
-                <HeroMetaCard icon={Calendar} label={t.labelDate} value={t.officialDate} />
+                <HeroMetaCard
+                  icon={Calendar}
+                  label={t.labelDate}
+                  value={t.officialDate}
+                />
                 <HeroMetaCard
                   icon={Building2}
                   label={t.labelVenue}
@@ -364,16 +371,6 @@ export function HomePageClient({
                 {t.seatMapSub}
               </p>
             </div>
-
-            {!dbConfigured && (
-              <div className="mb-6 mx-auto max-w-3xl flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900">
-                <AlertCircle className="h-5 w-5 shrink-0 mt-0.5 text-amber-600" />
-                <div>
-                  <p className="font-bold">{t.dbNotConfiguredTitle}</p>
-                  <p className="mt-0.5">{t.dbNotConfiguredBody}</p>
-                </div>
-              </div>
-            )}
 
             {settings && !settings.registration_open && (
               <div className="mb-6 mx-auto max-w-3xl rounded-xl border border-red-300 bg-red-50 p-4 text-center text-sm font-semibold text-red-900">

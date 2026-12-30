@@ -1,0 +1,20 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/admin/reservations/[id]/cancel/route": "app/api/admin/reservations/[id]/cancel/route.js",
+  "/api/admin/overview/route": "app/api/admin/overview/route.js",
+  "/api/admin/checkin/route": "app/api/admin/checkin/route.js",
+  "/api/admin/attendees/route": "app/api/admin/attendees/route.js",
+  "/api/admin/reservations/reassign/route": "app/api/admin/reservations/reassign/route.js",
+  "/api/admin/seats/[id]/route": "app/api/admin/seats/[id]/route.js",
+  "/api/admin/settings/route": "app/api/admin/settings/route.js",
+  "/api/event/route": "app/api/event/route.js",
+  "/api/seats/route": "app/api/seats/route.js",
+  "/api/admin/seats/layout/route": "app/api/admin/seats/layout/route.js",
+  "/api/reservations/route": "app/api/reservations/route.js",
+  "/api/tickets/[ref]/route": "app/api/tickets/[ref]/route.js",
+  "/admin/checkin/page": "app/admin/checkin/page.js",
+  "/admin/login/page": "app/admin/login/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/ticket/[ref]/page": "app/ticket/[ref]/page.js",
+  "/page": "app/page.js"
+}
