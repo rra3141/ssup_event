@@ -34,8 +34,22 @@ export interface AuditoriumSeatMapProps {
   isRefreshing?: boolean;
 }
 
-const ROW_ORDER = ["A", "B", "C", "D", "E", "F", "G"];
-const VIP_ROWS = new Set(["A", "B", "C"]); // صف الأرائك الأمامي + صفين خلفه
+const ROW_ORDER = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+];
+const VIP_ROWS = new Set(["A", "B", "C"]); // أول 3 صفوف VIP
 
 export function AuditoriumSeatMap({
   seats,
@@ -66,13 +80,13 @@ export function AuditoriumSeatMap({
             } ${accentClass}`}
         >
           <div>{titleAr}</div>
-          <div className="text-[11px] opacity-85">{titleEn} (75 Seats)</div>
+          <div className="text-[11px] opacity-85">{titleEn} (130 Seats)</div>
         </div>
 
         <div className="flex flex-col gap-1.5 mt-1">
           {ROW_ORDER.map((row) => {
             const rowSeats = sectionSeats
-              .filter((s) => s.row_label === row)
+              .filter((s) => s.row_label === row && s.seat_index >= 1 && s.seat_index <= 10)
               .sort((a, b) => a.seat_index - b.seat_index);
 
             if (rowSeats.length === 0) return null;
@@ -84,7 +98,7 @@ export function AuditoriumSeatMap({
                   {row}
                 </span>
 
-                <div className="grid grid-cols-11 gap-1">
+                <div className="grid grid-cols-10 gap-1">
                   {rowSeats.map((seat) => {
                     const isBlocked = seat.status === "blocked" || isVipRow;
                     const isReserved = seat.status === "reserved";
@@ -153,7 +167,7 @@ export function AuditoriumSeatMap({
       </div>
 
       <div className="text-center text-xs text-amber-300/90">
-        الصف الأمامي (A) والصفّان خلفه (B, C) مخصصة لكبار الشخصيات (VIP) وغير متاحة للحجز الإلكتروني
+        الصفوف الثلاثة الأولى (A, B, C) مخصصة لكبار الشخصيات (VIP) وغير متاحة للحجز الإلكتروني
       </div>
 
       <div className="w-full overflow-x-auto pb-2">
@@ -165,7 +179,7 @@ export function AuditoriumSeatMap({
             "bg-pink-500/20 text-pink-200 border border-pink-400/30"
           )}
 
-          <div className="h-full min-h-[260px] flex items-center justify-center text-[10px] tracking-widest text-slate-400 bg-slate-800/40 rounded-lg border border-dashed border-slate-600">
+          <div className="h-full min-h-[420px] flex items-center justify-center text-[10px] tracking-widest text-slate-400 bg-slate-800/40 rounded-lg border border-dashed border-slate-600">
             <span className="[writing-mode:vertical-rl] rotate-180 uppercase">
               Aisle / الممر
             </span>
