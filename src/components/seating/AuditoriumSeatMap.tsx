@@ -1,5 +1,14 @@
 "use client";
-
+export interface SeatItem {
+  id: string;
+  seat_number: string;
+  row_label: string;
+  section: "Left" | "Right" | "LEFT" | "RIGHT" | string;
+  seat_index: number;
+  position_x: number;
+  position_y: number;
+  status?: "available" | "reserved" | "blocked" | string;
+}
 import React from "react";
 
 export interface SeatItem {
