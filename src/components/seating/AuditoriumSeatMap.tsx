@@ -1,23 +1,19 @@
 "use client";
-export interface SeatItem {
-  id: string;
-  seat_number: string;
-  row_label: string;
-  section: "Left" | "Right" | "LEFT" | "RIGHT" | string;
-  seat_index: number;
-  position_x: number;
-  position_y: number;
-  status?: "available" | "reserved" | "blocked" | string;
-}
+
 import React from "react";
+
+export type SeatSection = "Left" | "Right";
+export type SeatStatus = "available" | "reserved" | "blocked";
 
 export interface SeatItem {
   id: string;
   seat_number: string;
   row_label: string;
-  section: "Left" | "Right" | "LEFT" | "RIGHT" | string;
+  section: SeatSection;
   seat_index: number;
-  status?: "available" | "reserved" | "blocked" | string;
+  position_x: number;
+  position_y: number;
+  status?: SeatStatus;
 }
 
 export interface AuditoriumSeatMapProps {
@@ -26,7 +22,10 @@ export interface AuditoriumSeatMapProps {
   onSelectSeat?: (seat: SeatItem) => void;
   readOnly?: boolean;
   stats?: unknown;
-  highlightSeat?: Pick<SeatItem, "id" | "seat_number" | "row_label" | "section" | "seat_index"> | null;
+  highlightSeat?: Pick<
+    SeatItem,
+    "id" | "seat_number" | "row_label" | "section" | "seat_index"
+  > | null;
   showGuidanceRoute?: boolean;
   compact?: boolean;
   adminMode?: boolean;
@@ -55,8 +54,16 @@ export function AuditoriumSeatMap({
     accentClass: string
   ) => {
     return (
-      <div className={`flex flex-col gap-2 bg-slate-900/60 ${compact ? "p-2" : "p-3"} rounded-xl border border-slate-700/70`}>
-        <div className={`text-center py-1.5 rounded-lg font-semibold ${compact ? "text-xs" : "text-sm"} ${accentClass}`}>
+      <div
+        className={`flex flex-col gap-2 bg-slate-900/60 ${
+          compact ? "p-2" : "p-3"
+        } rounded-xl border border-slate-700/70`}
+      >
+        <div
+          className={`text-center py-1.5 rounded-lg font-semibold ${
+            compact ? "text-xs" : "text-sm"
+          } ${accentClass}`}
+        >
           <div>{titleAr}</div>
           <div className="text-[11px] opacity-85">{titleEn} (75 Seats)</div>
         </div>
@@ -117,7 +124,9 @@ export function AuditoriumSeatMap({
                         onClick={() => {
                           if (!disabled && onSelectSeat) onSelectSeat(seat);
                         }}
-                        className={`${compact ? "w-5 h-5" : "w-6 h-6 sm:w-7 sm:h-7"} rounded text-[9px] font-medium border transition-all flex items-center justify-center ${seatClass}`}
+                        className={`${
+                          compact ? "w-5 h-5" : "w-6 h-6 sm:w-7 sm:h-7"
+                        } rounded text-[9px] font-medium border transition-all flex items-center justify-center ${seatClass}`}
                       >
                         {isBlocked ? "V" : seat.seat_index}
                       </button>
