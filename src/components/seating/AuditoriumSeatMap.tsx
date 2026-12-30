@@ -6,16 +6,20 @@ export interface SeatItem {
   id: string;
   seat_number: string;
   row_label: string;
-  section: "LEFT" | "RIGHT" | string;
+  section: "Left" | "Right" | "LEFT" | "RIGHT" | string;
   seat_index: number;
   status?: "available" | "reserved" | "blocked" | string;
 }
 
-interface AuditoriumSeatMapProps {
+export interface AuditoriumSeatMapProps {
   seats: SeatItem[];
   selectedSeatId?: string | null;
   onSelectSeat?: (seat: SeatItem) => void;
   readOnly?: boolean;
+  stats?: unknown;
+  highlightSeat?: Pick<SeatItem, "id" | "seat_number" | "row_label" | "section" | "seat_index"> | null;
+  showGuidanceRoute?: boolean;
+  compact?: boolean;
 }
 
 const ROW_ORDER = ["A", "B", "C", "D", "E", "F", "G"];
@@ -26,9 +30,11 @@ export function AuditoriumSeatMap({
   selectedSeatId,
   onSelectSeat,
   readOnly = false,
+  highlightSeat,
+  compact = false,
 }: AuditoriumSeatMapProps) {
-  const leftSeats = seats.filter((s) => s.section === "LEFT");
-  const rightSeats = seats.filter((s) => s.section === "RIGHT");
+  const leftSeats = seats.filter((s) => s.section?.toLowerCase() === "left");
+  const rightSeats = seats.filter((s) => s.section?.toLowerCase() === "right");
 
   const renderSection = (
     sectionSeats: SeatItem[],
@@ -37,8 +43,8 @@ export function AuditoriumSeatMap({
     accentClass: string
   ) => {
     return (
-      <div className="flex flex-col gap-2 bg-slate-900/60 p-3 rounded-xl border border-slate-700/70">
-        <div className={`text-center py-1.5 rounded-lg font-semibold text-sm ${accentClass}`}>
+      <div className={`flex flex-col gap-2 bg-slate-900/60 ${compact ? "p-2" : "p-3"} rounded-xl border border-slate-700/70`}>
+        <div className={`text-center py-1.5 rounded-lg font-semibold ${compact ? "text-xs" : "text-sm"} ${accentClass}`}>
           <div>{titleAr}</div>
           <div className="text-[11px] opacity-85">{titleEn} (75 Seats)</div>
         </div>
@@ -62,14 +68,19 @@ export function AuditoriumSeatMap({
                   {rowSeats.map((seat) => {
                     const isBlocked = seat.status === "blocked" || isVipRow;
                     const isReserved = seat.status === "reserved";
-                    const isSelected = selectedSeatId === seat.id;
+                    const isHighlighted = highlightSeat?.id === seat.id;
+                    const isSelected = selectedSeatId === seat.id || isHighlighted;
                     const disabled = readOnly || isBlocked || isReserved;
 
                     let seatClass =
                       "bg-emerald-600/80 hover:bg-emerald-500 text-white border-emerald-400/50";
                     let title = `${seat.seat_number} — Available / متاح`;
 
-                    if (isBlocked) {
+                    if (isHighlighted) {
+                      seatClass =
+                        "bg-sky-500 text-white border-white ring-2 ring-sky-300 scale-110";
+                      title = `${seat.seat_number} — Assigned Seat / المقعد المخصص`;
+                    } else if (isBlocked) {
                       seatClass =
                         "bg-amber-500/30 text-amber-300 border-amber-400/60 cursor-not-allowed";
                       title = `${seat.seat_number} — VIP (Reserved / غير متاح للحجز)`;
@@ -92,7 +103,7 @@ export function AuditoriumSeatMap({
                         onClick={() => {
                           if (!disabled && onSelectSeat) onSelectSeat(seat);
                         }}
-                        className={`w-6 h-6 sm:w-7 sm:h-7 rounded text-[9px] font-medium border transition-all flex items-center justify-center ${seatClass}`}
+                        className={`${compact ? "w-5 h-5" : "w-6 h-6 sm:w-7 sm:h-7"} rounded text-[9px] font-medium border transition-all flex items-center justify-center ${seatClass}`}
                       >
                         {isBlocked ? "V" : seat.seat_index}
                       </button>
