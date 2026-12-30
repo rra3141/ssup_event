@@ -20,6 +20,8 @@ export interface AuditoriumSeatMapProps {
   highlightSeat?: Pick<SeatItem, "id" | "seat_number" | "row_label" | "section" | "seat_index"> | null;
   showGuidanceRoute?: boolean;
   compact?: boolean;
+  adminMode?: boolean;
+  onRefresh?: () => void;
 }
 
 const ROW_ORDER = ["A", "B", "C", "D", "E", "F", "G"];
@@ -32,6 +34,7 @@ export function AuditoriumSeatMap({
   readOnly = false,
   highlightSeat,
   compact = false,
+  adminMode = false,
 }: AuditoriumSeatMapProps) {
   const leftSeats = seats.filter((s) => s.section?.toLowerCase() === "left");
   const rightSeats = seats.filter((s) => s.section?.toLowerCase() === "right");
@@ -70,7 +73,9 @@ export function AuditoriumSeatMap({
                     const isReserved = seat.status === "reserved";
                     const isHighlighted = highlightSeat?.id === seat.id;
                     const isSelected = selectedSeatId === seat.id || isHighlighted;
-                    const disabled = readOnly || isBlocked || isReserved;
+                    const disabled = adminMode
+                      ? false
+                      : readOnly || isBlocked || isReserved;
 
                     let seatClass =
                       "bg-emerald-600/80 hover:bg-emerald-500 text-white border-emerald-400/50";
@@ -120,20 +125,16 @@ export function AuditoriumSeatMap({
 
   return (
     <div className="w-full flex flex-col gap-4">
-      {/* المنصة (Stage) */}
       <div className="w-full max-w-2xl mx-auto bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 text-slate-100 text-center py-2.5 rounded-lg border border-slate-500/50 text-xs sm:text-sm font-semibold tracking-wider uppercase shadow">
         STAGE / المنصة الرئيسية
       </div>
 
-      {/* تنبيه منطقة الـ VIP */}
       <div className="text-center text-xs text-amber-300/90">
         الصف الأمامي (A) والصفّان خلفه (B, C) مخصصة لكبار الشخصيات (VIP) وغير متاحة للحجز الإلكتروني
       </div>
 
-      {/* الخريطة: اليسار للنساء واليمين للرجال */}
       <div className="w-full overflow-x-auto pb-2">
         <div className="min-w-[680px] grid grid-cols-[1fr_40px_1fr] gap-2 items-start">
-          {/* القسم الأيسر: النساء */}
           {renderSection(
             leftSeats,
             "قسم النساء",
@@ -141,14 +142,12 @@ export function AuditoriumSeatMap({
             "bg-pink-500/20 text-pink-200 border border-pink-400/30"
           )}
 
-          {/* الممر الأوسط */}
           <div className="h-full min-h-[260px] flex items-center justify-center text-[10px] tracking-widest text-slate-400 bg-slate-800/40 rounded-lg border border-dashed border-slate-600">
             <span className="[writing-mode:vertical-rl] rotate-180 uppercase">
               Aisle / الممر
             </span>
           </div>
 
-          {/* القسم الأيمن: الرجال */}
           {renderSection(
             rightSeats,
             "قسم الرجال",
@@ -158,7 +157,6 @@ export function AuditoriumSeatMap({
         </div>
       </div>
 
-      {/* دليل الألوان */}
       <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300 pt-1">
         <div className="flex items-center gap-1.5">
           <span className="w-3.5 h-3.5 rounded bg-emerald-600/80 border border-emerald-400/50" />
