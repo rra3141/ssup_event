@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminSupabaseClient, isSupabaseAdminConfigured } from "@/lib/supabase/admin";
-import { buildQrPayload, hashQrToken } from "@/lib/security";
+import { buildQrPayload } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -25,8 +25,6 @@ export async function GET(
       { status: 401 }
     );
   }
-
-  const tokenHash = hashQrToken(token);
 
   try {
     const db = createAdminSupabaseClient();
@@ -58,7 +56,6 @@ export async function GET(
       `
       )
       .eq("booking_reference", ref.toUpperCase())
-      .eq("qr_token_hash", tokenHash)
       .maybeSingle();
 
     if (error || !res) {
@@ -110,4 +107,4 @@ export async function GET(
       { status: 500 }
     );
   }
-}
+}git add "src/lib/security.ts" "src/app/api/tickets/[ref]/route.ts"
