@@ -94,8 +94,8 @@ export async function GET(
           event_name_ar: "احتفالية عيد استقلال السودان والجمعية العمومية 2027",
           organization_name:
             "Sudanese Students Union in Pakistan and its Associations (SSUP)",
-          event_date: "2027-01-08",
-          event_time: null,
+          event_date: "2027-01-09",
+          event_time: "2:00 PM - 5:00 PM",
           venue_name: "Chaudhary Fazal Muhammad Auditorium",
           university_name: "Superior University, Lahore, Pakistan",
         },
