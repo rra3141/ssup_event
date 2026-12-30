@@ -107,4 +107,3 @@ export async function GET(
       { status: 500 }
     );
   }
-}git add "src/lib/security.ts" "src/app/api/tickets/[ref]/route.ts"
